@@ -1,0 +1,12 @@
+body {
+  font-family: "Mali", sans-serif;
+  background-image: linear-gradient(to top, #fbc2eb 0%, #a6c1ee 100%); 
+
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
