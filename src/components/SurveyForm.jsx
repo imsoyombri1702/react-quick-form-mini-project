@@ -3,7 +3,8 @@ import TextAreaField from "./TextAreaField";
 import TextField from "./TextField";
 import "./SurveyForm.css";
 
-// คอมโพเนนต์นี้แสดง UI อย่างเดียว รับข้อมูลและฟังก์ชันจาก parent ผ่าน props
+// คอมโพเนนต์นี้แสดงหน้าฟอร์ม โดยรับข้อมูลและฟังก์ชันจาก parent ผ่าน props
+// วิธีนี้แยกหน้าที่: parent จัดการ state ส่วน component นี้เน้นแสดงผล
 function SurveyForm({
   formData,
   errors,
@@ -14,6 +15,7 @@ function SurveyForm({
 }) {
   return (
     <main className="movie-survey-page">
+      {/* onSubmit/onReset เรียกฟังก์ชันจาก parent; noValidate ให้ parent ตรวจข้อมูลเอง */}
       <form
         className="movie-survey-form-card"
         onSubmit={onSubmit}
@@ -28,7 +30,7 @@ function SurveyForm({
         </div>
 
 
-        {/* value อ่านจาก state; onChange อัปเดต state เมื่อผู้ใช้พิมพ์ */}
+        {/* ส่งค่าและ error ของแต่ละช่องลงไป; onFieldChange ส่ง event กลับไปให้ parent อัปเดต state */}
         <TextField
           id="name"
           label="ชื่อ"
@@ -51,7 +53,7 @@ function SurveyForm({
           autoComplete="email"
         />
 
-        {/* ส่งรายการหนัง ค่าที่เลือก และฟังก์ชันเปลี่ยนค่าให้ MovieOptions */}
+        {/* ส่งรายการตัวเลือกกับค่าที่เลือกอยู่ให้ MovieOptions */}
         <MovieOptions
           movies={movies}
           selectedMovie={formData.movie}
@@ -59,7 +61,7 @@ function SurveyForm({
           error={errors.movie}
         />
 
-        {/* ช่องความคิดเห็นใช้ TextAreaField เพราะรองรับข้อความหลายบรรทัด */}
+        {/* ใช้ TextAreaField สำหรับข้อความหลายบรรทัด; แชร์ onFieldChange กับช่องอื่นได้ */}
         <TextAreaField
           id="comment"
           label="ความคิดเห็นเกี่ยวกับภาพยนตร์"
@@ -69,7 +71,7 @@ function SurveyForm({
         />
 
         <div className="movie-survey-actions">
-          {/* type="reset" เรียก onReset ที่ parent เพื่อเคลียร์ React state */}
+          {/* type="reset" ส่ง event รีเซ็ตของ form ไปยัง onReset ที่ parent */}
           <button
             className="movie-survey-button movie-survey-reset-button"
             type="reset"

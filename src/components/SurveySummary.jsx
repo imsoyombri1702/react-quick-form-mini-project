@@ -1,5 +1,6 @@
+// คอมโพเนนต์นี้รับคำตอบ รายการหนัง และฟังก์ชันเริ่มใหม่จาก parent ผ่าน props
 function SurveySummary({ survey, movies, onRestart }) {
-  // ค้นหารายละเอียดหนังจาก title ที่เก็บไว้ในคำตอบ
+  // find() วนหารายการแรกที่ title ตรงกับคำตอบ; ถ้าไม่พบ selectedMovie จะเป็น undefined
   const selectedMovie = movies.find((movie) => movie.title === survey.movie);
 
   return (
@@ -12,7 +13,7 @@ function SurveySummary({ survey, movies, onRestart }) {
             </h1>
         </div>
 
-        {/* dl ใช้แสดงข้อมูลเป็นคู่ระหว่างชื่อหัวข้อ (dt) และคำตอบ (dd) */}
+        {/* dl ใช้จัดข้อมูลเป็นคู่: dt คือหัวข้อ และ dd คือค่าคำตอบ */}
         <dl className="movie-survey-summary-list">
           <div className="movie-survey-summary-item">
             <dt className="movie-survey-label">ชื่อ</dt>
@@ -27,12 +28,14 @@ function SurveySummary({ survey, movies, onRestart }) {
           <div className="movie-survey-summary-item">
             <dt className="movie-survey-label">หนังที่คุณชอบ</dt>
             <dd className="movie-survey-summary-value">
+              {/* ใช้ ternary เลือกข้อความ: ถ้าหาหนังเจอแสดงรายละเอียด ถ้าไม่เจอแสดงค่าที่บันทึกไว้ */}
               {selectedMovie
                 ? `${selectedMovie.title} (${selectedMovie.year}) - ${selectedMovie.director}`
                 : survey.movie}
             </dd>
           </div>
 
+          {/* trim() ช่วยให้ข้อความที่มีแต่ช่องว่างถูกมองว่าว่าง และไม่แสดงส่วนความคิดเห็น */}
           {survey.comment.trim() && (
             <div className="movie-survey-summary-item">
               <dt className="movie-survey-label">ความคิดเห็น</dt>
@@ -43,7 +46,7 @@ function SurveySummary({ survey, movies, onRestart }) {
           )}
         </dl>
 
-        {/* เริ่มใหม่โดยให้ parent ล้างข้อมูลและกลับไปแสดงฟอร์ม */}
+        {/* เมื่อคลิก เรียก callback จาก parent เพื่อรีเซ็ตข้อมูลและกลับไปแสดงฟอร์ม */}
         <button
           className="movie-survey-button movie-survey-summary-button"
           type="button"

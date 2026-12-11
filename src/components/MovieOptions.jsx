@@ -1,13 +1,17 @@
 import "./MovieOptions.css";
 
+// คอมโพเนนต์นี้รับรายการหนัง ค่าที่ถูกเลือก และ handler จาก parent ผ่าน props
 function MovieOptions({ movies, selectedMovie, onChange, error }) {
+  // id ใช้เชื่อมกลุ่ม radio กับหัวข้อ และเชื่อมข้อความ error กับกลุ่ม
   const errorId = "movie-error";
   const labelId = "movie-options-label";
 
-  // สร้าง array ของ label/radio ทีละเรื่องก่อนนำไปแสดง
+  // map วนดูหนังแต่ละเรื่อง แล้วสร้าง JSX หนึ่งชุดต่อหนังหนึ่งเรื่อง
   const movieOptions = movies.map(function (movie) {
     return (
       <label className="movie-survey-brutal-radio-label" key={movie.title}>
+        {/* key ที่ไม่ซ้ำกันบน label ช่วยให้ React ติดตามรายการเมื่อข้อมูลอัปเดต */}
+        {/* radio นี้ถูกควบคุมด้วย selectedMovie และส่ง event ให้ parent อัปเดต state */}
         <input
           className="movie-survey-brutal-radio"
           type="radio"
@@ -51,7 +55,7 @@ function MovieOptions({ movies, selectedMovie, onChange, error }) {
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
         >
-          {/* แสดงรายการที่สร้างจาก movies */}
+          {/* นำ array ของ radio ที่สร้างไว้ด้านบนมาแสดงในกลุ่มเดียวกัน */}
           <div className="movie-survey-brutal-radio-group">{movieOptions}</div>
         </fieldset>
       </div>
