@@ -1,7 +1,7 @@
 import FormField from "./FormField";
 
-// Function component นี้สร้างช่องกรอกข้อความที่นำกลับมาใช้ซ้ำได้ เช่น ชื่อและอีเมล
-// ค่าต่าง ๆ ที่รับเข้ามาจาก parent เรียกว่า props
+// Function component สำหรับสร้างช่องกรอกข้อความที่นำกลับมาใช้ซ้ำได้
+// parent ส่งข้อมูล เช่น label, value และ onChange เข้ามาให้ผ่าน props
 function TextField({
   id,
   label,
@@ -13,14 +13,15 @@ function TextField({
   error,
   autoComplete,
 }) {
-  // type มีค่าเริ่มต้นเป็น "text" หาก parent ไม่ได้ส่ง prop type มา
-  // สร้าง id สำหรับข้อความ error เพื่อให้ input อ้างอิงได้
+  // ถ้า parent ไม่ส่ง type มา จะใช้ "text" เป็นค่าเริ่มต้น
+  // สร้าง id ของข้อความ error โดยอิงจาก id ของช่องกรอกนี้
   const errorId = `${id}-error`;
 
-  // ใช้ FormField ช่วยจัดการ label และข้อความ error รอบ input
+  // FormField ช่วยแสดง label และ error โดยให้ input นี้เป็น children
   return (
     <FormField id={id} label={label} error={error} required>
-      {/* value ทำให้ช่องนี้แสดงค่าจาก state ของ parent; onChange ส่ง event กลับไปให้ parent อัปเดต state */}
+      {/* controlled input: value มาจาก state ของ parent และ onChange ส่ง event กลับไปให้ parent อัปเดต state */}
+      {/* ?? "" ใช้ค่าว่างแทน null/undefined; aria-* แจ้งสถานะและตำแหน่ง error ให้ screen reader */}
       <input
         className="movie-survey-input"
         id={id}

@@ -17,7 +17,7 @@ function SurveySummary({ survey, movies, onRestart }) {
         <dl className="movie-survey-summary-list">
           <div className="movie-survey-summary-item">
             <dt className="movie-survey-label">ชื่อ</dt>
-            <dd className="movie-survey-summary-value">{survey.name}</dd>
+            <dd className="movie-survey-summary-value">{survey.name.trim()}</dd>
           </div>
 
           <div className="movie-survey-summary-item">
@@ -40,7 +40,7 @@ function SurveySummary({ survey, movies, onRestart }) {
             <div className="movie-survey-summary-item">
               <dt className="movie-survey-label">ความคิดเห็น</dt>
               <dd className="movie-survey-summary-value">
-                {survey.comment}
+                {survey.comment.trim()}
               </dd>
             </div>
           )}

@@ -33,17 +33,15 @@ function MovieSurveyForm() {
   }
 
   function handleSubmit(event) {
-    // ป้องกัน browser reload หน้า เพื่อให้ React จัดการการส่งฟอร์มเอง
-    event.preventDefault();
+    event.preventDefault();                                       // ป้องกัน browser reload หน้า เพื่อให้ React จัดการการส่งฟอร์มเอง
 
     // ตรวจข้อมูลปัจจุบัน; ฟังก์ชันนี้คืน object ที่มีข้อความ error ของแต่ละช่อง
     const validationErrors = validateSurvey(formData);
     setErrors(validationErrors);
 
-    // Object.keys() สร้างรายการ key ของ error; ถ้าไม่มี key แสดงว่าผ่าน
     // ถ้าไม่มี key ใน object แสดงว่าไม่มี error จึงเก็บคำตอบเป็น submission
     if (Object.keys(validationErrors).length === 0) {
-      // คัดลอกคำตอบ ณ เวลาส่ง เพื่อใช้แสดงหน้าสรุป
+      // คัดลอกคำตอบ เพื่อใช้แสดงหน้าสรุป
       setSubmission({ ...formData });
     }
   }
