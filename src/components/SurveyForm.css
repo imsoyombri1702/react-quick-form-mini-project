@@ -1,0 +1,289 @@
+/*
+From Uiverse.io by ayyjayy2 - https://uiverse.io/ayyjayy2/sour-dog-94
+MIT License, Copyright (c) andrew-demchenk0, andrew-demchenk0 (A), ayyjayy2 (Alayna Johnston)
+*/
+
+.movie-survey-page {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.movie-survey-form-card {
+  --input-focus: #2d8cf0;
+  --font-color: #323232;
+  --font-color-sub: #666;
+  --font-color-header: beige;
+  --bg-color: beige;
+  --bg-color-main:lightblue;
+  --main-color: black;
+
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  width: 560px;
+  max-width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  border: 2px solid var(--main-color);
+  border-radius: 5px;
+  background: lightblue;
+  box-shadow: 4px 4px var(--main-color);
+}
+
+.movie-survey-title-box{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: calc(100% + 40px);
+  height: 60px;
+  margin: -20px -20px 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--main-color);
+  background-color: var(--bg-color);
+  border-radius: 5px;
+  box-shadow: 4px 7px var(--main-color);
+}
+
+.movie-survey-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: center;
+  margin: 0;
+  color: var(--main-color);
+  font-size: 32px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.movie-survey-title svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.movie-survey-title-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  margin: 0;
+  color: rgb(7, 100, 7);
+  font-size: 28px;
+  font-weight: 900;
+  text-align: center;
+}
+
+
+.movie-survey-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+}
+
+.movie-survey-label {
+  color: var(--font-color);
+  font-weight: 600;
+}
+
+.movie-survey-required {
+  color: #a32121;
+}
+
+.movie-survey-movie-label {
+  margin: 0;
+}
+
+.movie-survey-input {
+  width: 100%;
+  max-width: calc(100% - 24px);
+  height: 40px;
+  padding: 5px 10px;
+  border: 2px solid var(--main-color);
+  border-radius: 5px;
+  outline: none;
+  background-color: var(--bg-color);
+  box-shadow: 4px 4px var(--main-color);
+  color: var(--font-color);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.movie-survey-input::placeholder {
+  color: var(--font-color-sub);
+  opacity: 0.8;
+}
+
+.movie-survey-input:focus {
+  border-color: var(--input-focus);
+}
+
+.movie-survey-input[aria-invalid="true"],
+.movie-survey-input[aria-invalid="true"]:focus {
+  border-color: #a32121;
+  box-shadow: 4px 4px #a32121;
+}
+
+.movie-survey-textarea {
+  min-height: 90px;
+  height: auto;
+  resize: vertical;
+}
+
+.movie-survey-movie-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 2px solid var(--main-color);
+  border-radius: 5px;
+  background-color: var(--bg-color);
+  box-shadow: 4px 4px var(--main-color);
+  color: var(--font-color);
+}
+
+.movie-survey-movie-group[aria-invalid="true"] {
+  border-color: #a32121;
+  box-shadow: 4px 4px #a32121;
+}
+
+.movie-survey-movie-group[aria-invalid="true"]
+  .movie-survey-brutal-radio-custom {
+  border-color: #a32121;
+  box-shadow: 4px 4px #a32121;
+}
+
+.movie-survey-form-card [role="alert"] {
+  margin: 0;
+  color: #a32121;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.movie-survey-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.movie-survey-button {
+  width: 250px;
+  height: 50px;
+  border: 2px solid var(--main-color);
+  border-radius: 5px;
+  background-color: var(--bg-color);
+  box-shadow: 4px 4px var(--main-color);
+  color: var(--font-color);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.movie-survey-submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.movie-survey-reset-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.movie-survey-summary-card {
+  align-items: stretch;
+}
+
+.movie-survey-success-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.movie-survey-success-heading .movie-survey-title {
+  margin: 0;
+}
+
+.movie-survey-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.movie-survey-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.movie-survey-summary-value {
+  display: block;
+  min-height: 54px;
+  margin: 0;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 2px solid var(--main-color);
+  border-radius: 5px;
+  background-color: var(--bg-color);
+  box-shadow: 4px 4px var(--main-color);
+  color: var(--font-color);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.movie-survey-summary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: center;
+  margin: 0;
+}
+
+.movie-survey-button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 var(--main-color);
+}
+
+@media (max-width: 360px) {
+  .movie-survey-form-card {
+    padding: 16px;
+  }
+
+  .movie-survey-actions {
+    gap: 8px;
+  }
+
+  .movie-survey-button {
+    width: calc(50% - 4px);
+    box-sizing: border-box;
+  }
+}
